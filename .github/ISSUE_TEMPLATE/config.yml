@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Bhanubathini2002/leftover-bench/security/advisories/new
+    about: Please report security issues privately, not as public issues.
+  - name: Architecture & protocol docs
+    url: https://github.com/Bhanubathini2002/leftover-bench/blob/main/ARCHITECTURE.md
+    about: How leasing, canaries, trust and the payout ledger work.

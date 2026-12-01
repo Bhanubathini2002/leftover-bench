@@ -1,0 +1,19 @@
+services:
+  coordinator:
+    build: .
+    image: leftover-bench:0.1.0
+    container_name: leftover-bench-coordinator
+    ports:
+      - "8787:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LB_DB_PATH: /data/leftover-bench.db
+      LB_PAYOUT_JOURNAL: /data/payouts.jsonl
+    volumes:
+      - lb-data:/data
+    restart: unless-stopped
+
+volumes:
+  lb-data:

@@ -1,0 +1,46 @@
+name: New benchmark / tasks
+description: Propose a new benchmark suite or tasks for an existing suite
+labels: ["benchmark", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: See [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md#add-a-benchmark-task-or-suite) for the JSONL format.
+  - type: input
+    id: suite
+    attributes:
+      label: Suite id
+      placeholder: "frontier-reasoning (existing) or my-new-suite"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [reasoning, code, instruction, canary, other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it measure, and why does it matter for frontier models?
+    validations:
+      required: true
+  - type: textarea
+    id: grading
+    attributes:
+      label: How is it graded deterministically?
+      description: Which grader (numeric, exact, normalized, python_tests, constraints, or a new one)?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example task (JSONL)
+      render: json
+  - type: input
+    id: license
+    attributes:
+      label: Source & license
+      description: Original work, or adapted from (link + license)?
+    validations:
+      required: true

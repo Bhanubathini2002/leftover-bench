@@ -1,0 +1,48 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please **never paste API keys** (provider keys or `lb_...` coordinator keys).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. leftover-bench init --provider mock ...
+        2. leftover-bench run --once
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / output
+      render: shell
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [CLI, Coordinator API, Dashboard, Benchmarks / graders, Providers, Payouts / ledger, Docker / deploy, Docs]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: leftover-bench version
+      placeholder: "output of `leftover-bench --version`"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS / Python version
+      placeholder: "Ubuntu 24.04, Python 3.12"

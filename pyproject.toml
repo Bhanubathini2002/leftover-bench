@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "leftover-bench"
+version = "0.1.0"
+description = "Burn your leftover AI tokens on open frontier benchmarks - and get paid back for verified work."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Bhanu Prakash Bathini" }]
+requires-python = ">=3.11"
+keywords = ["llm", "benchmarks", "evals", "ai", "distributed", "open-source"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "pydantic>=2.5",
+  "httpx>=0.25",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "typer>=0.12",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[project.scripts]
+leftover-bench = "leftover_bench.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/Bhanubathini2002/leftover-bench"
+Issues = "https://github.com/Bhanubathini2002/leftover-bench/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/leftover_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/leftover_bench/coordinator/dashboard.py" = ["E501"]

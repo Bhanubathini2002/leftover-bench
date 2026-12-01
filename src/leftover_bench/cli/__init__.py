@@ -1,0 +1,1 @@
+"""Contributor command-line interface."""
